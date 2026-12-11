@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# roamr-website
 
-## Getting Started
+Marketing landing site for Roamr. Next.js 16 App Router, Tailwind 4,
+Framer Motion, lucide-react. Dark theme mirroring the mobile app.
 
-First, run the development server:
+## Local dev
 
 ```bash
+cd ~/roamr-website
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Opens on http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Sections
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Hero** — headline, subheadline, CTAs, CSS phone mockup
+- **Features** — 6 feature cards (swipe, chat, community, jobs, stories, meet locals)
+- **HowItWorks** — 3 steps to first hangout
+- **Testimonials** — placeholder quotes, note that real ones are coming
+- **FAQ** — 5 questions with expand/collapse
+- **Footer** — legal links, company name, support email
 
-## Learn More
+## Legal pages
 
-To learn more about Next.js, take a look at the following resources:
+`/terms` and `/privacy` are Next.js redirects to the Notion pages linked
+from the mobile app (`src/lib/legal.ts`). Editing the terms happens in
+Notion; this site inherits automatically.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+cd ~/roamr-website
+npx vercel                # first time — pick "roamr-website" as project name
+npx vercel --prod         # promote to production
+```
 
-## Deploy on Vercel
+## Not this site
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This is **separate** from `~/roamr-landing/`, which is the static
+deep-link redirect at `roamr-share.vercel.app` used when users share topic
+or job links from the app. Two purposes, two Vercel projects.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Roadmap
+
+- Replace CSS phone mockup in Hero with a real screenshot once the app
+  UI is stable.
+- Replace placeholder testimonials with real user quotes (with consent).
+- Update the Google Play link once the store listing is live — the current
+  href already points at the expected package id.
+- Add an App Store link once TestFlight / production iOS ships.
